@@ -33,6 +33,23 @@ const schema = new mongoose.Schema({
         }
     ],
 
+    // AI PDF Topic Analysis
+    topicAnalysis: {
+        summary: String,
+
+        topics: [
+            {
+                name: String,
+                description: String,
+                subtopics: [String]
+            }
+        ],
+
+        keyPoints: [String]
+    },
+
+    topicAnalysisAt: Date,
+
     status: {
         type: String,
         enum: ["processing", "ready", "failed"],
